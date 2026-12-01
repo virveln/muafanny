@@ -77,6 +77,7 @@ function LightboxThumbnail({
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const [videoFrameReady, setVideoFrameReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const videoFrameReadyFrame = useRef<number | null>(null);
 
   useEffect(() => {
     if (item.type !== "video") return;
@@ -99,6 +100,15 @@ function LightboxThumbnail({
     observer.observe(element);
     return () => observer.disconnect();
   }, [item.type, observerRoot]);
+
+  useEffect(
+    () => () => {
+      if (videoFrameReadyFrame.current !== null) {
+        window.cancelAnimationFrame(videoFrameReadyFrame.current);
+      }
+    },
+    [],
+  );
 
   const accessibleName = item.description
     ? `Visa ${item.type === "video" ? "video" : "bild"} ${index + 1} av ${total}: ${item.description}`
@@ -153,12 +163,21 @@ function LightboxThumbnail({
               onLoadedMetadata={(event) => {
                 const video = event.currentTarget;
                 if (video.duration > 0) {
-                  video.currentTime = Math.min(0.1, video.duration / 2);
+                  video.currentTime = Math.min(1, video.duration * 0.2);
                 }
               }}
               onSeeked={(event) => {
-                event.currentTarget.pause();
-                setVideoFrameReady(true);
+                const video = event.currentTarget;
+                video.pause();
+                if (videoFrameReadyFrame.current !== null) {
+                  window.cancelAnimationFrame(videoFrameReadyFrame.current);
+                }
+                videoFrameReadyFrame.current = window.requestAnimationFrame(() => {
+                  if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+                    setVideoFrameReady(true);
+                  }
+                  videoFrameReadyFrame.current = null;
+                });
               }}
               onError={() => setVideoError(true)}
             />

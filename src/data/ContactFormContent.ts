@@ -66,7 +66,9 @@ export const contactFormContent = {
   success: {
     title: "Tack för din förfrågan!",
     message:
-      "Ditt meddelande har skickats. Jag återkommer till dig så snart som möjligt.",
+      "Ditt meddelande har skickats. Jag återkommer till dig så snart som möjligt. ",
+    reminder:
+      "Håll gärna utkik i skräpposten",
     resetLabel: "Skicka en ny förfrågan",
   },
 

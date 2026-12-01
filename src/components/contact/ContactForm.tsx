@@ -1,12 +1,14 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button, Alert } from "@mantine/core";
-import { notifications } from "@mantine/notifications";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Send, Check  } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
+import { createPortal } from "react-dom";
 
 import { formatSelectedDates } from "../../utils/formatSelectedDates";
 import { contactDetails } from "../../data/contactDetails";
@@ -26,6 +28,120 @@ const FORMWARD_ENDPOINT =
 
 type FormStatus = "idle" | "sending" | "success" | "error" | "limit";
 
+type ContactSuccessDialogProps = {
+  onClose: () => void;
+};
+
+function ContactSuccessDialog({ onClose }: ContactSuccessDialogProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    if (scrollbarWidth > 0) {
+      const currentPaddingRight =
+        Number.parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
+      document.body.style.paddingRight =
+        `${currentPaddingRight + scrollbarWidth}px`;
+    }
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+    };
+  }, []);
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusableElements = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusableElements?.length) {
+      event.preventDefault();
+      return;
+    }
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  }
+
+  return createPortal(
+    <motion.div
+      className="contact-success-dialog"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+      onKeyDown={handleKeyDown}
+    >
+      <motion.div
+        ref={dialogRef}
+        className="contact-success-dialog__panel site-border"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-success-title"
+        aria-describedby="contact-success-message contact-success-reminder"
+        tabIndex={-1}
+        initial={{
+          opacity: 0,
+          y: prefersReducedMotion ? 0 : 14,
+          scale: prefersReducedMotion ? 1 : 0.97,
+        }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{
+          opacity: 0,
+          y: prefersReducedMotion ? 0 : 8,
+          scale: prefersReducedMotion ? 1 : 0.98,
+        }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.24 }}
+      >
+        <span className="contact-success-dialog__icon" aria-hidden="true">
+          <Check size={23} strokeWidth={1.7} />
+        </span>
+        <h2 id="contact-success-title">{content.success.title}</h2>
+        <p id="contact-success-message">{content.success.message}
+        <span
+          className="contact-success-dialog__reminder"
+          id="contact-success-reminder"
+        >{content.success.reminder}
+        </span>
+        , ifall mitt svar skulle hamna där.
+        </p>
+        <button
+          className="button contact-success-dialog__button"
+          type="button"
+          ref={closeButtonRef}
+          onClick={onClose}
+        >
+          OK
+        </button>
+      </motion.div>
+    </motion.div>,
+    document.body,
+  );
+}
+
 const defaultValues: ContactFormData = {
   givenName: "",
   familyName: "",
@@ -41,6 +157,7 @@ const defaultValues: ContactFormData = {
 export function ContactForm() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [status, setStatus] = useState<FormStatus>("idle");
+  const successDialogReturnFocusRef = useRef<HTMLElement | null>(null);
   const [searchParams] = useSearchParams();
   const requestedOccasion = searchParams.get("occasion");
   const initialOccasion = content.fields.occasion.options.find(
@@ -123,17 +240,11 @@ export function ContactForm() {
 
     reset(initialValues);
     setCalendarOpen(false);
+    successDialogReturnFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     setStatus("success");
-
-    notifications.show({
-      title: content.success.title,
-      message: content.success.message,
-      icon: <Check size={20} strokeWidth={1.5} aria-hidden="true" />,
-      color: "var(--site-accent)",
-      autoClose: 6000,
-      withCloseButton: true,
-      position: "top-right",
-    });
 
   } catch (error) {
     console.error("Form submission failed:", error);
@@ -153,7 +264,20 @@ export function ContactForm() {
       noValidate
       aria-label={content.accessibility.formLabel}
     >
-      
+      <AnimatePresence
+        onExitComplete={() => {
+          successDialogReturnFocusRef.current?.focus();
+          successDialogReturnFocusRef.current = null;
+        }}
+      >
+        {status === "success" && (
+          <ContactSuccessDialog
+            key="contact-success"
+            onClose={() => setStatus("idle")}
+          />
+        )}
+      </AnimatePresence>
+
       {/* SPAM PROTECTION */}
 
       <div aria-hidden="true" hidden>
@@ -217,7 +341,7 @@ export function ContactForm() {
 
       
       {/* PRIVACY */}
-
+      
       <div className="contact-form__privacy">
         <p>
           {content.privacy.text}{" "}
