@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUp } from "lucide-react";
 import { Eyebrow } from "../components/features/Eyebrow";
 import { PortfolioGallery } from "../components/portfolio/PortfolioGallery";
 import CTASection from "../components/CTASection/CTASection";
+import { softRevealVariants } from "../components/animation/animationVariants";
 import { SEO } from "../components/features/SEO";
 import { seo } from "../data/seo";
 
@@ -11,6 +13,7 @@ import "./PortfolioPage.css";
 export function PortfolioPage() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const shouldAnimate = !useReducedMotion();
 
   useEffect(() => {
     function updateVisibility() {
@@ -27,11 +30,16 @@ export function PortfolioPage() {
       <SEO data={seo.portfolio} />
       <main id="main-content" tabIndex={-1}>
           <div className="page-main site-container site-container--wide">
-              <section className="page-heading">
+              <motion.section
+                  className="page-heading"
+                  variants={softRevealVariants}
+                  initial={shouldAnimate ? "hidden" : false}
+                  animate={shouldAnimate ? "visible" : undefined}
+              >
                   <Eyebrow>Utvalda arbeten</Eyebrow>
                   <h1>Portfolio</h1>
                   <p>En samling uttryck, människor och fina samarbeten.</p>
-              </section>
+              </motion.section>
               <a
                 className="skip-link"
                 href="#portfolio-contact-cta"

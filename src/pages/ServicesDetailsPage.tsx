@@ -16,6 +16,7 @@ import { SEO } from "../components/features/SEO";
 import { seo } from "../data/seo";
 import {
   bookingTermVariants,
+  softRevealVariants,
 } from "../components/animation/animationVariants";
 
 const SESSION_KEY = "services-prices-unlocked";
@@ -169,26 +170,45 @@ export function ServicesDetailsPage() {
       <div id="services-details-page">
         <main id="main-content" className="page-main site-container site-container--wide" tabIndex={-1}>
           {/* Page introduction */}
-          <section className="page-heading">
+          <motion.section
+            className="page-heading"
+            variants={softRevealVariants}
+            initial={shouldAnimate ? "hidden" : false}
+            animate={shouldAnimate ? "visible" : undefined}
+          >
             <Eyebrow>{servicesPageContent.heading.eyebrow}</Eyebrow>
             <h1>
               {servicesPageContent.heading.title}{" "}<em>{servicesPageContent.heading.titleItalic}</em>
             </h1>
             <p>{servicesPageContent.heading.description}</p>
-          </section>
+          </motion.section>
 
           <div>
-            <CategorySwitch
-              categories={serviceCategories}
-              value={category}
-              onChange={setCategory}
-              ariaLabel="Välj tjänstekategori"
-            />
+            <motion.div
+              initial={shouldAnimate ? { opacity: 0, y: 14 } : false}
+              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+              transition={{
+                delay: shouldAnimate ? 0.075 : 0,
+                duration: shouldAnimate ? 0.82 : 0,
+                ease: [0.4, 0, 0.2, 1],
+              }}
+            >
+              <CategorySwitch
+                categories={serviceCategories}
+                value={category}
+                onChange={setCategory}
+                ariaLabel="Välj tjänstekategori"
+              />
+            </motion.div>
 
             {/* Featured bridal package */}
-            {category === "wedding" && <section
+            {category === "wedding" && <motion.section
               className="bridal-service border-line"
               aria-labelledby="bridal-service-title"
+              variants={softRevealVariants}
+              initial={shouldAnimate ? "hidden" : false}
+              whileInView={shouldAnimate ? "visible" : undefined}
+              viewport={{ once: true, amount: 0.2 }}
             >
               <div className="services-details-card-header">
                 <span className="services-details-number">{bridal.number}</span>
@@ -227,7 +247,7 @@ export function ServicesDetailsPage() {
                   </Link>
                 </div>
               </div>
-            </section>}
+            </motion.section>}
 
             {/* Other services */}
             <section className="other-services">

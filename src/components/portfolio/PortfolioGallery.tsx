@@ -707,11 +707,16 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
         <motion.div
           className={`portfolio-item${userPlayingVideos.has(item.src) ? " is-playing" : ""}`}
           key={item.src}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
           whileHover={
-            !prefersReducedMotion && !isTouchInput ? { y: -3 } : undefined
+            !prefersReducedMotion && !isTouchInput
+              ? { y: -3, transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } }
+              : undefined
           }
           transition={{
-            duration: prefersReducedMotion ? 0 : 0.22,
+            duration: prefersReducedMotion ? 0 : 0.82,
             ease: [0.4, 0, 0.2, 1],
           }}
           onMouseEnter={() => {
@@ -838,12 +843,22 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
 
   return (
     <div>
-      <CategorySwitch
-        categories={portfolioCategories}
-        value={category}
-        onChange={setCategory}
-        ariaLabel="Välj portfoliokategori"
-      />
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+        animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+        transition={{
+          delay: prefersReducedMotion ? 0 : 0.075,
+          duration: prefersReducedMotion ? 0 : 0.82,
+          ease: [0.4, 0, 0.2, 1],
+        }}
+      >
+        <CategorySwitch
+          categories={portfolioCategories}
+          value={category}
+          onChange={setCategory}
+          ariaLabel="Välj portfoliokategori"
+        />
+      </motion.div>
 
       {renderGallery(weddingMedia, category === "wedding")}
       {renderGallery(productionMedia, category === "production")}

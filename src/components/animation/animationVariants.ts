@@ -35,12 +35,12 @@ export const softRevealVariants: Variants = {
 };
 
 export const bookingTermVariants: Variants = {
-  hidden: { opacity: 0.7, y: 12 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.72,
+      duration: 1.05,
       ease: [0.4, 0, 0.2, 1],
     },
   },

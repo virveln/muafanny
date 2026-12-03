@@ -1,6 +1,6 @@
 
 // import { CalendarDays } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ContactForm } from "../components/contact/ContactForm";
 import { Eyebrow } from "../components/features/Eyebrow";
 import { Info } from "lucide-react";
@@ -16,6 +16,15 @@ import { SEO } from "../components/features/SEO";
 import { seo } from "../data/seo";
 import "./ContactPage.css";
 
+const contactFollowupGroupVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      delayChildren: 0.55,
+      staggerChildren: 0.2,
+    },
+  },
+};
 
 
 export function ContactPage() {
@@ -105,31 +114,37 @@ export function ContactPage() {
             </section> */}
 
 
-            <div className="contact-note">
-              <span className="contact-note-line" />
-              <p>
-                Osäker på vad du behöver? Berätta om dina idéer,
-                så hittar vi rätt tillsammans.
-              </p>
-            </div>
-
-            <div className=" contact-spam-notice" role="note">
-              <div className="contact-spam-notice-icon" aria-hidden="true">
-                <Info size={19} strokeWidth={1.5} />
-              </div>
-
-              <div className="contact-spam-notice-content">
-                <p className="contact-spam-notice-title">
-                  Håll gärna koll på skräpposten
-                </p>
+            <motion.div variants={contactFollowupGroupVariants}>
+              <motion.div className="contact-note" variants={staggeredItemVariants}>
+                <span className="contact-note-line" />
                 <p>
-                  Ibland kan mejlen hamna i skräpposten av misstag.
-                  Om du inte fått något svar inom 48 timmar,
-                  kika gärna där också. Vi arbetar aktivt med att
-                  säkerställa att mejlen når din inkorg.
+                  Osäker på vad du behöver? Berätta om dina idéer,
+                  så hittar vi rätt tillsammans.
                 </p>
-              </div>
-            </div>
+              </motion.div>
+
+              <motion.div
+                className=" contact-spam-notice"
+                role="note"
+                variants={staggeredItemVariants}
+              >
+                <div className="contact-spam-notice-icon" aria-hidden="true">
+                  <Info size={19} strokeWidth={1.5} />
+                </div>
+
+                <div className="contact-spam-notice-content">
+                  <p className="contact-spam-notice-title">
+                    Håll gärna koll på skräpposten
+                  </p>
+                  <p>
+                    Ibland kan mejlen hamna i skräpposten av misstag.
+                    Om du inte fått något svar inom 48 timmar,
+                    kika gärna där också. Vi arbetar aktivt med att
+                    säkerställa att mejlen når din inkorg.
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
           </motion.aside>
 
           <motion.div

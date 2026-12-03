@@ -1,5 +1,5 @@
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Eyebrow } from "../components/features/Eyebrow";
@@ -15,6 +15,19 @@ import { getResponsiveImage } from "../data/optimizedImages";
 import "./AboutPage.css";
 
 const portrait = getResponsiveImage("featured/fanny.jpg");
+
+const delayedDetailsRevealVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: 0.25,
+      duration: 0.82,
+      ease: [0.4, 0, 0.2, 1],
+    },
+  },
+};
 
 export function AboutPage() {
   const shouldAnimate = !useReducedMotion();
@@ -81,7 +94,7 @@ export function AboutPage() {
           {/* Background & approach */}
           <motion.div
             className="about-details"
-            variants={softRevealVariants}
+            variants={delayedDetailsRevealVariants}
             initial={shouldAnimate ? "hidden" : false}
             whileInView={shouldAnimate ? "visible" : undefined}
             viewport={{ once: true, amount: 0.2 }}

@@ -1,10 +1,37 @@
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { Accordion } from "@mantine/core";
 import { bridalFaqContent } from "../../data/bridalFaq";
 import { Eyebrow } from "../features/Eyebrow";
-import { softRevealVariants } from "../animation/animationVariants";
 import "./BridalFAQ.css";
+
+const faqRevealVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.82,
+      delayChildren: 0.15,
+      staggerChildren: 0.14,
+      ease: [0.4, 0, 0.2, 1],
+    },
+  },
+};
+
+const faqItemVariants: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 1.05,
+      ease: [0.4, 0, 0.2, 1],
+    },
+  },
+};
+
+const MotionAccordionItem = motion.create(Accordion.Item);
 
 export function BridalFAQ() {
   const shouldAnimate = !useReducedMotion();
@@ -14,7 +41,7 @@ export function BridalFAQ() {
       id="faq-brollop"
       className=" bridal-faq section-top "
       aria-labelledby="bridal-faq-title"
-      variants={softRevealVariants}
+      variants={faqRevealVariants}
       initial={shouldAnimate ? "hidden" : false}
       whileInView={shouldAnimate ? "visible" : undefined}
       viewport={{ once: true, amount: 0.15 }}
@@ -29,15 +56,16 @@ export function BridalFAQ() {
         className="bridal-faq__list"
         variant="default"
         chevronPosition="right"
-        transitionDuration={200}
+        transitionDuration={shouldAnimate ? 200 : 0}
         radius={0}
         multiple
       >
         {bridalFaqContent.questions.map((item, index) => (
-          <Accordion.Item
+          <MotionAccordionItem
             key={item.question}
             value={item.question}
             className="bridal-faq__item"
+            variants={faqItemVariants}
           >
             <Accordion.Control>
               <span className="bridal-faq__question-row">
@@ -69,7 +97,7 @@ export function BridalFAQ() {
                 )}
               </div>
             </Accordion.Panel>
-          </Accordion.Item>
+          </MotionAccordionItem>
         ))}
       </Accordion>
     </motion.section>
