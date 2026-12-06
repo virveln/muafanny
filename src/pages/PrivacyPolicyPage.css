@@ -23,6 +23,7 @@
 .privacy-page__contents {
   position: sticky;
   top: 32px;
+  top: 100px;
   padding-top: 8px;
 }
 
@@ -174,8 +175,10 @@
   }
 
   .privacy-page__contents ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
   }
 
   .privacy-policy__section h2 {
@@ -183,13 +186,14 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .privacy-page__heading.page-heading h1 {
     font-size: clamp(2.2rem, 10vw, 3rem);
   }
 
   .privacy-page__contents ol {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
   }
 
   .privacy-policy__details > div {

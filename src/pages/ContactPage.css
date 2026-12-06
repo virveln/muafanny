@@ -87,14 +87,7 @@
   padding-top: 24px;
   padding-bottom: 24px;
   border-top: 1px solid var(--site-line);
-  border-bottom: 1px solid var(--site-line);
-}
-
-.contact-note-line {
-  width: 3px;
-  min-height: 48px;
-  flex-shrink: 0;
-  background: var(--site-accent);
+  /* border-bottom: 1px solid var(--site-line); */
 }
 
 .contact-note p {
@@ -102,6 +95,9 @@
   color: var(--site-muted);
   font-size: 0.88rem;
   line-height: 1.8;
+
+  border-left: 3px solid var(--site-accent);
+  padding-left: 12px;
 }
 
 .availability-calendar-container {
@@ -121,14 +117,6 @@
 .contact-form-heading {
   margin-bottom: 32px;
 }
-
-/* .contact-form-eyebrow {
-  margin: 0 0 12px;
-  color: var(--site-accent);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.17em;
-} */
 
 .contact-form-heading h2 {
   margin: 0 0 12px;
@@ -211,16 +199,11 @@
     margin-bottom: 28px;
   }
 
-  .contact-details-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 18px;
-  }
-
   .contact-note {
     margin-top: 32px;
   }
 
-    .contact-spam-notice {
+  .contact-spam-notice {
     margin-right: 41px;
   }
 }
@@ -246,7 +229,4 @@
   .contact-form-panel {
     padding: 24px 18px;
   }
-
-
-
 }

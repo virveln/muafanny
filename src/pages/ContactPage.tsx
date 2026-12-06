@@ -116,7 +116,6 @@ export function ContactPage() {
 
             <motion.div variants={contactFollowupGroupVariants}>
               <motion.div className="contact-note" variants={staggeredItemVariants}>
-                <span className="contact-note-line" />
                 <p>
                   Osäker på vad du behöver? Berätta om dina idéer,
                   så hittar vi rätt tillsammans.
