@@ -710,11 +710,6 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.08 }}
-          whileHover={
-            !prefersReducedMotion && !isTouchInput
-              ? { y: -3, transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } }
-              : undefined
-          }
           transition={{
             duration: prefersReducedMotion ? 0 : 0.82,
             ease: [0.4, 0, 0.2, 1],
@@ -806,7 +801,9 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
           )}
 
           {item.description && (
-            <span className="portfolio-caption">{item.description}</span>
+            <span className="portfolio-caption">
+              <span className="portfolio-caption__text">{item.description}</span>
+            </span>
           )}
         </motion.div>
       );

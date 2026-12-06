@@ -53,7 +53,7 @@
   color: var(--site-muted);
   font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--letter-spacing);
   text-transform: uppercase;
 }
 
@@ -122,13 +122,13 @@
   margin-bottom: 32px;
 }
 
-.contact-form-eyebrow {
+/* .contact-form-eyebrow {
   margin: 0 0 12px;
   color: var(--site-accent);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.17em;
-}
+} */
 
 .contact-form-heading h2 {
   margin: 0 0 12px;

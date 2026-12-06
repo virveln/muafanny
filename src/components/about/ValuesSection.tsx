@@ -26,12 +26,12 @@ const values: Value[] = [
   },
   {
     title: "Framhäva, inte maskera",
-    text: "Mitt signum är en strålande, hudliknande make-up som gör dig vackrare och som fortfarande känns som du.",
+    text: "Mitt signum är en strålande, hudliknande make-up som gör dig vackrare men fortfarande känns som du.",
     icon: Sparkles,
   },
   {
     title: "Baserad i Stockholm",
-    text: "Men tillgänglig överallt - jag kommer till dig. Till hemmet eller på evenemangsplatsen.",
+    text: "Jag utgår från Stockholm men kommer dit du behöver mig – hem till dig eller till ditt event.",
     icon: MapPin,
   },
 ];

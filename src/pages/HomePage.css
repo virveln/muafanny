@@ -16,6 +16,11 @@
   text-align: start;
 }
 
+#home-page .page-heading h1 {
+  text-align: start;
+  font-size: clamp(3rem, 4.5vw, 4.5rem); 
+}
+
 .hero-image-container { 
   position: relative; 
   height: min(560px, 62vw); 

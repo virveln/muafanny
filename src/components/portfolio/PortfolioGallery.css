@@ -37,9 +37,27 @@
   transition: opacity 180ms ease;
 }
 
+.portfolio-caption__text {
+  display: block;
+}
+
 .portfolio-item:hover .portfolio-caption,
 .portfolio-item:focus-within .portfolio-caption {
   opacity: 1;
+}
+
+.portfolio-item:hover .portfolio-caption__text,
+.portfolio-item:focus-within .portfolio-caption__text {
+  animation: portfolio-caption-rise 180ms ease both;
+}
+
+@keyframes portfolio-caption-rise {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 .portfolio-item > img,
@@ -569,6 +587,8 @@ body:has(.portfolio-lightbox) {
 
   .portfolio-item > img,
   .portfolio-item > video,
+  .portfolio-caption,
+  .portfolio-caption__text,
   .portfolio-image-container img,
   .portfolio-video-container video,
   .portfolio-video-play,
@@ -578,5 +598,9 @@ body:has(.portfolio-lightbox) {
   .lightbox-arrow-icon,
   .category-switch__button {
     transition: none;
+  }
+
+  .portfolio-caption__text {
+    animation: none;
   }
 }

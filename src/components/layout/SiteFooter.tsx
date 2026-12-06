@@ -69,7 +69,7 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <small>
-            © {currentYear} Fanny Ehrnholm.
+            © {currentYear} Fanny Ehrnholm
           </small>
           <small>
             Design & utveckling av{" "} 

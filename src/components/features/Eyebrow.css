@@ -4,7 +4,7 @@
   font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.17em;
+  letter-spacing: var(--letter-spacing);
   line-height: 1.5;
   text-transform: uppercase;
 }

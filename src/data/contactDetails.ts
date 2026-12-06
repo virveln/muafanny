@@ -21,7 +21,7 @@ export const contactDetails: Record<string, ContactDetail> = {
   instagram: {
     icon: SlSocialInstagram,
     label: "Instagram",
-    value: "@fannyehrnholm",
+    value: "fannyehrnholm",
     href: "https://www.instagram.com/fannyehrnholm",
     ariaLabel: "Följ Fanny Ehrnholm på Instagram",
   },

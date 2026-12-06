@@ -85,7 +85,7 @@
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--letter-spacing);
   text-transform: uppercase;
 }
 

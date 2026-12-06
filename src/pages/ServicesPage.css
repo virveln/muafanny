@@ -1,6 +1,4 @@
-.services-list { 
-  border-top: 1px solid var(--site-line); 
-}
+
 .service-item { 
   display: grid; 
   min-height: 150px; 
@@ -8,6 +6,10 @@
   align-items: center; 
   gap: 28px; 
   border-bottom: 1px solid var(--site-line); 
+}
+
+.service-item:first-child { 
+  border-top: 1px solid var(--site-line); 
 }
 
 .service-number { 

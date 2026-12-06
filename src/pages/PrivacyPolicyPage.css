@@ -31,7 +31,7 @@
   color: var(--site-accent);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--letter-spacing);
   text-transform: uppercase;
 }
 
@@ -83,16 +83,6 @@
   font-size: 1.75rem;
   font-weight: 500;
   line-height: 1.2;
-}
-
-.privacy-policy__section h3 {
-  margin: 0 0 8px;
-  color: var(--site-primary);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .privacy-policy__section p,

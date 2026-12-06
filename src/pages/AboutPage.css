@@ -71,7 +71,7 @@
   align-items: start;
   gap: clamp(36px, 6vw, 80px);
 
-  margin-top: clamp(64px, 9vw, 50px);
+  margin-top: clamp(64px, 9vw, 80px);
   /* border-top: 1px solid var(--site-line); */
 }
 
@@ -80,7 +80,6 @@
   min-width: 0;
   max-width: 680px;
   margin: 0;
-  padding-top: clamp(38px, 5vw, 56px);
 }
 
 #about-page .about-story h2,
@@ -138,11 +137,6 @@
     margin-top: 64px;
   }
 
-  #about-page .about-story,
-  #about-page .about-approach {
-    padding-top: 0;
-  }
-
   #about-page .about-story h2,
   #about-page .about-approach h2 {
     margin-bottom: 16px;
@@ -153,22 +147,5 @@
   #about-page .about-approach p:not(.eyebrow) {
     font-size: 0.92rem;
     line-height: 1.8;
-  }
-}
-
-/* Small mobile */
-
-@media (max-width: 420px) {
-  #about-page .about-layout {
-    gap: 24px;
-  }
-
-  #about-page .about-img-container {
-    aspect-ratio: 1;
-  }
-
-  #about-page .about-details {
-    margin-top: 52px;
-    gap: 38px;
   }
 }

@@ -154,7 +154,7 @@
 
 .bridal-service__content h2 {
   margin: 0 0 18px;
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
   font-weight: 400;
 }
 
@@ -335,17 +335,14 @@
 .booking-terms {
   padding-top: 80px;
   scroll-margin-top: -60px;
+  max-width: var(--site-width-narrow);
+  margin-inline: auto;
 }
 
 .booking-terms__heading {
   max-width: 660px;
   margin: 0 auto 54px;
   text-align: center;
-}
-
-.booking-terms__list {
-  max-width: 850px;
-  margin-inline: auto;
 }
 
 .booking-term {

@@ -9,8 +9,6 @@
   --site-width: var(--site-width-narrow); 
 }
 
-
-
 .intro-band h2, .section-heading h2, .about-layout h2 { 
   margin: 0; 
   color: var(--site-primary); 
@@ -36,6 +34,7 @@
   margin: 0 auto 58px;
   text-align: center;
 }
+
 .page-heading--wide { 
   max-width: 800px; 
 }
@@ -43,7 +42,7 @@
 .page-heading h1 { 
   margin: 0; 
   color: var(--site-primary); 
-  font-size: clamp(3rem, 4.5vw, 4.5rem); 
+  font-size: clamp(3rem, 4.5vw, 3.5rem); 
   font-weight: 400; 
   line-height: 0.98; 
 }

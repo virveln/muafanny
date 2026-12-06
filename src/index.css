@@ -25,6 +25,7 @@
   --site-width-narrow: 860px;
   --site-gutter: clamp(20px, 5vw, 76px);
   --border-radius: 3px;
+  --letter-spacing: 0.16em;
 
   --site-background: #faf6f1;
   --site-foreground: #2a1e1a;
@@ -141,7 +142,7 @@ form label {
   color: var(--site-primary);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--letter-spacing);
   text-transform: uppercase;
 }
 
