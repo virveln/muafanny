@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Eyebrow } from "../components/features/Eyebrow";
-import { title } from "../data/title";
+import { SEO } from "../components/features/SEO";
+import { seo } from "../data/seo";
 
 import "./PrivacyPolicyPage.css";
 
@@ -26,7 +27,7 @@ const contactInfo = {
 export function PrivacyPolicyPage() {
   return (
     <>
-      <title>{title.privacyPolicy}</title>
+      <SEO data={seo.privacyPolicy} />
       <main id="main-content" className="privacy-page page-main site-container site-container--wide" tabIndex={-1}>
         <header className="privacy-page__heading page-heading">
           <Eyebrow>Personuppgifter</Eyebrow>
@@ -265,7 +266,7 @@ export function PrivacyPolicyPage() {
             </section>
 
             <p className="privacy-policy__backlink">
-              <Link to="/kontakt">Tillbaka till kontaktformuläret</Link>
+              <Link to="/kontakt/">Tillbaka till kontaktformuläret</Link>
             </p>
           </article>
         </div>

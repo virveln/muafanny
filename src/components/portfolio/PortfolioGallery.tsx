@@ -210,15 +210,9 @@ function LightboxThumbnail({
 }
 
 export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
-  const [isMobileLayout, setIsMobileLayout] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 560px)").matches,
-  );
-  const [isTouchInput, setIsTouchInput] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(hover: none), (pointer: coarse)").matches,
-  );
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [isMobileLayout, setIsMobileLayout] = useState(false);
+  const [isTouchInput, setIsTouchInput] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [category, setCategory] = useState<PortfolioCategory>("wedding");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [navigationDirection, setNavigationDirection] = useState<1 | -1>(1);
@@ -321,6 +315,7 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
     const mediaQuery = window.matchMedia("(max-width: 560px)");
     const updateLayout = () => setIsMobileLayout(mediaQuery.matches);
 
+    updateLayout();
     mediaQuery.addEventListener("change", updateLayout);
     return () => mediaQuery.removeEventListener("change", updateLayout);
   }, []);
@@ -329,6 +324,7 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
     const mediaQuery = window.matchMedia("(hover: none), (pointer: coarse)");
     const updateTouchInput = () => setIsTouchInput(mediaQuery.matches);
 
+    updateTouchInput();
     mediaQuery.addEventListener("change", updateTouchInput);
     return () => mediaQuery.removeEventListener("change", updateTouchInput);
   }, []);
@@ -337,6 +333,7 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
 
+    updatePreference();
     mediaQuery.addEventListener("change", updatePreference);
     return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);

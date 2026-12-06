@@ -45,7 +45,7 @@ export function PortfolioPreview() {
           <h2>Olika uttryck, alltid personliga.</h2>
         </div>
 
-        <Link className="text-link" to="/portfolio">
+        <Link className="text-link" to="/portfolio/">
           Hela portfolion <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </div>
@@ -64,7 +64,7 @@ export function PortfolioPreview() {
             key={image.image.src}
           >
             <Link
-              to="/portfolio"
+              to="/portfolio/"
               aria-label={`Se hela portfolion: ${image.alt}`}
             >
               <picture>

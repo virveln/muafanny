@@ -23,9 +23,7 @@ export function LazyPortfolioImage({
   loadImmediately = false,
 }: LazyPortfolioImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [hasEnteredViewport, setHasEnteredViewport] = useState(
-    () => !("IntersectionObserver" in window),
-  );
+  const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
 

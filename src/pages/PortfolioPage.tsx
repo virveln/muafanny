@@ -61,7 +61,7 @@ export function PortfolioPage() {
                   title="Gillar du vad du ser?"
                   description="Låt oss prata om dina önskemål och hur vi kan skapa din look."
                   buttonText="Hör av dig"
-                  buttonHref="/kontakt"
+                  buttonHref="/kontakt/"
                   />
           </div>
       </main>

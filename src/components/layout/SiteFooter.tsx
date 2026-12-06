@@ -9,9 +9,9 @@ import "./SiteFooter.css";
 const currentYear = new Date().getFullYear();
 
 const informationLinks = [
-  { label: "Villkor vid bokning av Brudpaket", to: "/tjanster-detaljer#villkor-brollop" },
-  { label: "FAQ Bröllop", to: "/tjanster#faq-brollop" },
-  { label: "Integritetspolicy", to: "/integritetspolicy" },
+  { label: "Villkor vid bokning av Brudpaket", to: "/tjanster-detaljer/#villkor-brollop" },
+  { label: "FAQ Bröllop", to: "/tjanster/#faq-brollop" },
+  { label: "Integritetspolicy", to: "/integritetspolicy/" },
 ];
 
 export function SiteFooter() {
@@ -61,7 +61,7 @@ export function SiteFooter() {
             </Link>
           ))}
 
-          <Link className="footer-contact" to="/kontakt">
+          <Link className="footer-contact" to="/kontakt/">
             Skicka en förfrågan
             <ArrowRight size={15} aria-hidden="true" />
           </Link>

@@ -12,10 +12,10 @@ import "./SiteHeader.css";
 
 const navigation = [
   { label: "HEM", to: "/" },
-  { label: "PORTFOLIO", to: "/portfolio" },
-  { label: "TJÄNSTER", to: "/tjanster" },
-  { label: "OM", to: "/om" },
-  { label: "KONTAKT", to: "/kontakt" },
+  { label: "PORTFOLIO", to: "/portfolio/" },
+  { label: "TJÄNSTER", to: "/tjanster/" },
+  { label: "OM", to: "/om/" },
+  { label: "KONTAKT", to: "/kontakt/" },
 ];
 
 export function SiteHeader() {

@@ -7,7 +7,7 @@
     "predev": "npm run optimize:images",
     "dev": "vite",
     "prebuild": "npm run optimize:images",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "optimize:images": "node scripts/optimize-images.mjs",
     "preview": "vite preview"

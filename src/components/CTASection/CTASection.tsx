@@ -17,7 +17,7 @@ export default function CTASection({
   title = "Låt oss skapa något vackert",
   description = "Ska ni gifta er, planerar ni ett evenemang eller vill ni boka för en produktion? Hör gärna av er!",
   buttonText = "Kontakta mig",
-  buttonHref = "/kontakt"
+  buttonHref = "/kontakt/"
 }: CTASectionProps) {
   const shouldAnimate = !useReducedMotion();
 

@@ -45,7 +45,7 @@ export function ServicesPage() {
                         <span className="service-number">{number}</span>
                         <h2>{title}</h2>
                         <p>{text}</p>
-                        <Link className="round-link" to={`/kontakt?occasion=${encodeURIComponent(title)}`} aria-label={`Fråga om ${title}`}>
+                        <Link className="round-link" to={`/kontakt/?occasion=${encodeURIComponent(title)}`} aria-label={`Fråga om ${title}`}>
                         <ArrowRight size={18} aria-hidden="true" />
                         </Link>
                     </motion.article>
@@ -59,7 +59,7 @@ export function ServicesPage() {
                     whileInView={shouldAnimate ? "visible" : undefined}
                     viewport={{ once: true, amount: 0.5 }}
                 >
-                    <Link className="text-link" to="/tjanster-detaljer">
+                    <Link className="text-link" to="/tjanster-detaljer/">
                         <LockKeyhole size={13} aria-hidden="true" />
                         Detaljerad information
                         <ArrowRight size={16} aria-hidden="true" />
@@ -73,7 +73,7 @@ export function ServicesPage() {
                     viewport={{ once: true, amount: 0.3 }}
                 >
                     <p>Har du något annat i tankarna eller vill ha kostnadsförslag?</p>
-                    <Link className="text-link" to="/kontakt">Kontakta mig och berätta mer <ArrowRight size={17} aria-hidden="true" /></Link>
+                    <Link className="text-link" to="/kontakt/">Kontakta mig och berätta mer <ArrowRight size={17} aria-hidden="true" /></Link>
                 </motion.div>
             <BridalFAQ />
             </div>
@@ -83,7 +83,7 @@ export function ServicesPage() {
                     title="Redo att boka?"
                     description="Berätta om ditt datum och dina önskemål - jag svarar vanligtvis inom 48 timmar."
                     buttonText="Kontakta mig"
-                    buttonHref="/kontakt"
+                    buttonHref="/kontakt/"
                     />
         </main>
     </>

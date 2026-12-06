@@ -6,7 +6,6 @@ import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
 import { ScrollToHash } from "./components/features/ScrollToHash";
 import { PageEntrance } from "./components/animation/PageEntrance";
 
-import { MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 
 import "@mantine/core/styles.css";
@@ -42,30 +41,32 @@ const ServicesDetailsPage = lazy(() =>
   import("./pages/ServicesDetailsPage").then(({ ServicesDetailsPage }) => ({ default: ServicesDetailsPage })),
 );
 
+export function AppRouteContent() {
+  return (
+    <>
+      <ScrollToHash />
+      <Routes>
+        <Route element={<SiteLayout />}>
+          <Route index element={<PageEntrance><HomePage /></PageEntrance>} />
+          <Route path="om" element={<Suspense fallback={routeLoadingFallback}><PageEntrance animate={false}><AboutPage /></PageEntrance></Suspense>} />
+          <Route path="tjanster" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><ServicesPage /></PageEntrance></Suspense>} />
+          <Route path="/tjanster-detaljer" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><ServicesDetailsPage /></PageEntrance></Suspense>} />
+          <Route path="portfolio" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><PortfolioPage /></PageEntrance></Suspense>} />
+          <Route path="kontakt" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><ContactPage /></PageEntrance></Suspense>} />
+          <Route path="integritetspolicy" element={<PageEntrance><PrivacyPolicyPage /></PageEntrance>} />
+          <Route path="*" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><NotFoundPage /></PageEntrance></Suspense>} />
+        </Route>
+      </Routes>
+    </>
+  );
+}
+
 function App() {
   return (
-    <MantineProvider>
-      <Notifications
-        position="top-right"
-        zIndex={1000}
-      />
-      <BrowserRouter>
-        <ScrollToHash />
-        <Routes>
-          <Route element={<SiteLayout />}>
-            <Route index element={<PageEntrance><HomePage /></PageEntrance>} />
-            <Route path="om" element={<Suspense fallback={routeLoadingFallback}><PageEntrance animate={false}><AboutPage /></PageEntrance></Suspense>} />
-            <Route path="tjanster" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><ServicesPage /></PageEntrance></Suspense>} />
-            <Route path="/tjanster-detaljer" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><ServicesDetailsPage /></PageEntrance></Suspense>} />
-            <Route path="portfolio" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><PortfolioPage /></PageEntrance></Suspense>} />
-            <Route path="kontakt" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><ContactPage /></PageEntrance></Suspense>} />
-            <Route path="integritetspolicy" element={<PageEntrance><PrivacyPolicyPage /></PageEntrance>} />
-            <Route path="*" element={<Suspense fallback={routeLoadingFallback}><PageEntrance><NotFoundPage /></PageEntrance></Suspense>} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </MantineProvider>
-
+    <BrowserRouter>
+      <Notifications position="top-right" zIndex={1000} />
+      <AppRouteContent />
+    </BrowserRouter>
   );
 }
 

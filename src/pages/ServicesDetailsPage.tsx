@@ -1,5 +1,11 @@
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link, useLocation } from "react-router-dom";
 import { LockKeyhole, ArrowRight, Check, Eye, EyeOff } from "lucide-react";
@@ -20,6 +26,19 @@ import {
 } from "../components/animation/animationVariants";
 
 const SESSION_KEY = "services-prices-unlocked";
+
+function subscribeToSessionUnlock() {
+  return () => {};
+}
+
+function getSessionUnlockSnapshot() {
+  return sessionStorage.getItem(SESSION_KEY) === "true";
+}
+
+function getServerSessionUnlockSnapshot() {
+  return false;
+}
+
 const serviceCategories = [
   { value: "wedding", label: "Bröllop" },
   { value: "event", label: "Event" },
@@ -28,11 +47,15 @@ const serviceCategories = [
 export function ServicesDetailsPage() {
   const { hash } = useLocation();
   const shouldAnimate = !useReducedMotion();
+  const storedUnlocked = useSyncExternalStore(
+    subscribeToSessionUnlock,
+    getSessionUnlockSnapshot,
+    getServerSessionUnlockSnapshot,
+  );
+  const [unlockedByUser, setUnlockedByUser] = useState(false);
   const [category, setCategory] = useState<ServiceCategory>("wedding");
   const [password, setPassword] = useState("");
-  const [unlocked, setUnlocked] = useState(
-    () => sessionStorage.getItem(SESSION_KEY) === "true",
-  );
+  const unlocked = storedUnlocked || unlockedByUser;
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const wasUnlocked = useRef(unlocked);
@@ -75,7 +98,7 @@ export function ServicesDetailsPage() {
 
     if (password === correctPassword) {
       sessionStorage.setItem(SESSION_KEY, "true");
-      setUnlocked(true);
+      setUnlockedByUser(true);
       setPassword("");
       setError("");
     } else {
@@ -85,7 +108,7 @@ export function ServicesDetailsPage() {
 
   function handleLock() {
     sessionStorage.removeItem(SESSION_KEY);
-    setUnlocked(false);
+    setUnlockedByUser(false);
     setPassword("");
     setError("");
   }
@@ -155,7 +178,7 @@ export function ServicesDetailsPage() {
 
             <p className="login-card-footnote">
               Har du inte fått lösenordet?{" "}
-              <Link className="text-link-sm" to="/kontakt">Kontakta mig</Link> gärna.
+              <Link className="text-link-sm" to="/kontakt/">Kontakta mig</Link> gärna.
             </p>
           </div>
         </main>
