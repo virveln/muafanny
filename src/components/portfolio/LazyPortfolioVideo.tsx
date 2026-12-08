@@ -21,7 +21,7 @@ export function LazyPortfolioVideo({
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasEnteredViewport, setHasEnteredViewport] = useState(
-    () => !("IntersectionObserver" in window),
+    () => typeof window === "undefined" || !("IntersectionObserver" in window),
   );
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
