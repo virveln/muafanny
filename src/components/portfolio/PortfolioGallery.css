@@ -37,9 +37,27 @@
   transition: opacity 180ms ease;
 }
 
+.portfolio-caption__text {
+  display: block;
+}
+
 .portfolio-item:hover .portfolio-caption,
 .portfolio-item:focus-within .portfolio-caption {
   opacity: 1;
+}
+
+.portfolio-item:hover .portfolio-caption__text,
+.portfolio-item:focus-within .portfolio-caption__text {
+  animation: portfolio-caption-rise 180ms ease both;
+}
+
+@keyframes portfolio-caption-rise {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 .portfolio-item > img,
@@ -72,28 +90,16 @@
   cursor: pointer;
 }
 
-.portfolio-video-play {
+.portfolio-item:has(
+  .portfolio-open:focus-visible,
+  .portfolio-video-play:focus-visible
+)::after {
   position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  padding: 0;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgb(255 255 255 / 75%);
-  border-radius: 50%;
-  background: rgb(42 30 26 / 65%);
-  color: #fffefa;
-  cursor: pointer;
-  opacity: 1;
-  transition: opacity 180ms ease, background-color 180ms ease;
-}
-
-.portfolio-video-play:hover {
-  background: var(--site-accent);
+  z-index: 4;
+  inset: 0;
+  border: 2px solid var(--site-accent);
+  content: "";
+  pointer-events: none;
 }
 
 .portfolio-item:hover .portfolio-video-play {
@@ -102,6 +108,11 @@
 }
 
 .portfolio-item:hover .portfolio-video-play:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.portfolio-video-play:focus-visible {
   opacity: 1;
   pointer-events: auto;
 }
@@ -118,6 +129,9 @@ body:has(.portfolio-lightbox) {
 }
 
 .portfolio-lightbox {
+  --lightbox-bottom-padding: 18px;
+  --lightbox-thumbnail-height: 62px;
+
   position: fixed;
   z-index: 1000;
   inset: 0;
@@ -144,50 +158,97 @@ body:has(.portfolio-lightbox) {
   margin: 0;
   overflow: hidden;
   pointer-events: none;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
 }
 
-.lightbox-figure > video,
 .lightbox-image-wrap,
+.lightbox-media-content > video,
 .lightbox-video-toggle {
   pointer-events: auto;
 }
 
-.lightbox-figure > video {
+.lightbox-media-transition {
+  position: relative;
+  display: flex;
+  flex: 1 1 100%;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: auto;
+}
+
+.lightbox-media-content {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 92vw;
+  max-height: 100%;
+}
+
+.lightbox-media-content.has-caption-overlap::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: min(36%, 180px);
+  background: linear-gradient(transparent, rgb(20 16 15 / 82%));
+  content: "";
+  pointer-events: none;
+}
+
+.lightbox-media-content > video {
   display: block;
   max-width: 92vw;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
+  touch-action: pan-y pinch-zoom;
 }
 
-.lightbox-video-toggle {
+.lightbox-video-toggle,
+.portfolio-video-play {
   position: absolute;
-  z-index: 3;
+  z-index: 2;
   top: 50%;
   left: 50%;
   display: grid;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   place-items: center;
   padding: 0;
   transform: translate(-50%, -50%);
-  border: 1px solid rgb(255 255 255 / 75%);
+  border: 1px solid rgb(255 254 250 / 25%);
   border-radius: 50%;
-  background: rgb(25 20 18 / 60%);
-  color: #fffefa;
+  background: rgb(255 254 250 / 25%);
+  color: var(--site-paper);
   cursor: pointer;
   opacity: 1;
   transition: opacity 220ms ease, background-color 180ms ease;
 }
 
-.lightbox-video-toggle:hover {
-  background: var(--site-accent);
+.lightbox-video-toggle:hover,
+.portfolio-video-play:hover {
+  background: rgb(255 254 250 / 45%);
 }
 
 .lightbox-video-toggle.is-hidden {
   opacity: 0;
   pointer-events: none;
+}
+
+.lightbox-video-toggle.is-hidden:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* Zoomable image: same starting fit and fixed zoom for every image */
@@ -205,6 +266,13 @@ body:has(.portfolio-lightbox) {
   background: transparent;
   color: inherit;
   cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .lightbox-image-wrap {
+    cursor: default;
+  }
 }
 
 .lightbox-image {
@@ -230,42 +298,43 @@ body:has(.portfolio-lightbox) {
 }
 
 .lightbox-caption {
-  flex: 0 0 auto;
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(var(--lightbox-bottom-padding) + var(--lightbox-thumbnail-height) + 20px);
+  width: min(70ch, calc(100% - 32px));
+  transform: translateX(-50%);
   margin: 0;
-  max-width: min(70ch, calc(100vw - 32px));
-  max-height: 16vh;
-  overflow-y: auto;
   color: #fffefa;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.82rem;
+  line-height: 1.4;
   text-align: center;
+  pointer-events: none;
 }
 
-/* Side navigation click zones */
+/* Side navigation buttons have a large touch target around the visible arrow. */
 .lightbox-side {
   position: absolute;
   z-index: 2;
-  top: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  width: 20%;
-  padding: 0 24px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  padding: 0;
+  transform: translateY(-50%);
   border: 0;
   background: transparent;
   color: #fffefa;
   cursor: pointer;
-  pointer-events: none;
 }
 
 .lightbox-side--previous {
   left: 0;
-  justify-content: flex-start;
 }
 
 .lightbox-side--next {
   right: 0;
-  justify-content: flex-end;
 }
 
 .lightbox-arrow-icon {
@@ -273,16 +342,13 @@ body:has(.portfolio-lightbox) {
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 1px solid rgb(255 255 255 / 35%);
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: rgb(25 20 18 / 45%);
   transition: background 180ms ease, color 180ms ease;
-  pointer-events: auto;
 }
 
 .lightbox-side:hover .lightbox-arrow-icon {
-  background: #fffefa;
-  color: var(--site-primary);
+  color: var(--site-accent);
 }
 
 /* Close button and counter */
@@ -296,33 +362,108 @@ body:has(.portfolio-lightbox) {
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid rgb(255 255 255 / 35%);
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: rgb(25 20 18 / 45%);
+  background: transparent;
   color: #fffefa;
   cursor: pointer;
 }
 
 .lightbox-close:hover {
-  background: #fffefa;
-  color: var(--site-primary);
+  color: var(--site-accent);
 }
 
-.lightbox-counter {
+.lightbox-thumbnails {
   flex: 0 0 auto;
-  font-size: 0.8rem;
-  text-align: center;
+  width: min(100%, 720px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.lightbox-thumbnails::-webkit-scrollbar {
+  display: none;
+}
+
+.lightbox-thumbnails__track {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 8px;
+}
+
+.lightbox-thumbnail {
+  position: relative;
+  display: block;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 52px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgb(255 254 250 / 20%);
+  border-radius: 5px;
+  background: #332c29;
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+
+.lightbox-thumbnail picture,
+.lightbox-thumbnail img,
+.lightbox-thumbnail video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lightbox-thumbnail img,
+.lightbox-thumbnail video {
+  object-fit: cover;
+}
+
+.lightbox-thumbnail__video-placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgb(255 254 250 / 17%), transparent 48%),
+    linear-gradient(135deg, #4a3a34, #201b19);
+}
+
+.lightbox-thumbnail__play {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid rgb(255 254 250 / 38%);
+  border-radius: 50%;
+  background: rgb(25 20 18 / 70%);
+  color: #fffefa;
   pointer-events: none;
 }
 
-.portfolio-open:focus-visible,
-.portfolio-video-play:focus-visible,
-.lightbox-image-wrap:focus-visible,
-.lightbox-video-toggle:focus-visible,
-.lightbox-close:focus-visible,
-.lightbox-side:focus-visible {
-  outline: 2px solid var(--site-accent);
-  outline-offset: 3px;
+.lightbox-thumbnail__active-indicator {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 2px solid #fffefa;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(25 20 18 / 20%);
+  pointer-events: none;
+}
+
+.lightbox-thumbnail:focus-visible {
+  outline: 2px solid #fffefa;
+  outline-offset: 2px;
+}
+
+.portfolio-lightbox :focus-visible {
+  outline-color: #fffefa;
 }
 
 /* Responsive layout */
@@ -337,6 +478,8 @@ body:has(.portfolio-lightbox) {
   }
 
   .portfolio-lightbox {
+    --lightbox-bottom-padding: 5vh;
+
     padding: 5vh 3vw;
   }
 
@@ -369,6 +512,9 @@ body:has(.portfolio-lightbox) {
   }
 
   .portfolio-lightbox {
+    --lightbox-bottom-padding: 12px;
+    --lightbox-thumbnail-height: 58px;
+
     padding: 60px 8px 12px;
   }
 
@@ -376,7 +522,11 @@ body:has(.portfolio-lightbox) {
     height: 84vh;
   }
 
-  .lightbox-figure > video,
+  .lightbox-media-content {
+    max-width: 96vw;
+  }
+
+  .lightbox-media-content > video,
   .lightbox-image {
     max-width: 96vw;
     max-height: 100%;
@@ -393,19 +543,32 @@ body:has(.portfolio-lightbox) {
   }
 
   .lightbox-side {
-    top: 50%;
-    bottom: auto;
-    width: 52px;
-    height: 56px;
-    padding: 0 4px;
-    transform: translateY(-50%);
+    width: 84px;
+    height: 84px;
+  }
+
+  .lightbox-thumbnails {
+    width: 100%;
+  }
+
+  .lightbox-thumbnails__track {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .lightbox-thumbnail {
+    flex-basis: 60px;
+    width: 60px;
+    height: 48px;
   }
 
   .lightbox-arrow-icon {
     width: 44px;
     height: 44px;
   }
+}
 
+@media (max-width: 560px) {
   .category-switch {
     margin-bottom: 24px;
   }
@@ -418,8 +581,14 @@ body:has(.portfolio-lightbox) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lightbox-thumbnails {
+    scroll-behavior: auto;
+  }
+
   .portfolio-item > img,
   .portfolio-item > video,
+  .portfolio-caption,
+  .portfolio-caption__text,
   .portfolio-image-container img,
   .portfolio-video-container video,
   .portfolio-video-play,
@@ -429,5 +598,9 @@ body:has(.portfolio-lightbox) {
   .lightbox-arrow-icon,
   .category-switch__button {
     transition: none;
+  }
+
+  .portfolio-caption__text {
+    animation: none;
   }
 }
