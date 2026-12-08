@@ -1,5 +1,17 @@
 import "./LazyPortfolioVideo.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+function subscribeToIntersectionObserver() {
+  return () => {};
+}
+
+function getIntersectionObserverSupport() {
+  return typeof window !== "undefined" && "IntersectionObserver" in window;
+}
+
+function getServerIntersectionObserverSupport() {
+  return false;
+}
 
 type LazyPortfolioVideoProps = {
   src: string;
@@ -8,6 +20,7 @@ type LazyPortfolioVideoProps = {
   height?: number;
   isVisible: boolean;
   userPlaying: boolean;
+  isTouchInput: boolean;
 };
 
 export function LazyPortfolioVideo({
@@ -17,19 +30,26 @@ export function LazyPortfolioVideo({
   height,
   isVisible,
   userPlaying,
+  isTouchInput,
 }: LazyPortfolioVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [hasEnteredViewport, setHasEnteredViewport] = useState(
-    () => typeof window === "undefined" || !("IntersectionObserver" in window),
+  const supportsIntersectionObserver = useSyncExternalStore(
+    subscribeToIntersectionObserver,
+    getIntersectionObserverSupport,
+    getServerIntersectionObserverSupport,
   );
+  const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
-  const shouldLoad = isVisible && hasEnteredViewport;
+  const shouldLoad = isVisible && (
+    hasEnteredViewport || !supportsIntersectionObserver
+  );
 
   useEffect(() => {
+    if (!isVisible || !supportsIntersectionObserver) return;
     const element = containerRef.current;
-    if (!isVisible || !element || !("IntersectionObserver" in window)) return;
+    if (!element) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -43,7 +63,7 @@ export function LazyPortfolioVideo({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [isVisible]);
+  }, [isVisible, supportsIntersectionObserver]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -78,8 +98,8 @@ export function LazyPortfolioVideo({
           muted
           playsInline
           loop
-          preload={userPlaying ? "auto" : "metadata"}
-          aria-label={accessibleLabel}
+          preload={userPlaying || isTouchInput ? "auto" : "metadata"}
+          aria-label={`Video: ${accessibleLabel}`}
           onLoadedData={() => setLoaded(true)}
           onError={() => setError(true)}
         />
@@ -87,7 +107,7 @@ export function LazyPortfolioVideo({
 
       {shouldLoad && error && (
         <div className="portfolio-image-error">
-          Video could not be loaded
+          Videon kunde inte laddas
         </div>
       )}
     </div>
