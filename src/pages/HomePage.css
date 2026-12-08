@@ -14,10 +14,10 @@
 
 #home-page .page-heading {
   text-align: start;
+  margin: 0 auto 0;
 }
 
 #home-page .page-heading h1 {
-  text-align: start;
   font-size: clamp(3rem, 4.5vw, 4.5rem); 
 }
 
@@ -68,6 +68,30 @@
   margin: 0; 
 }
 
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+    gap: clamp(24px, 4vw, 40px);
+    min-height: 500px;
+}
+
+  .hero-image-container {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 6 / 7;
+    overflow: hidden;
+  }
+
+  .hero-image {
+    transform: scale(1.35);
+  }
+
+  .intro-band-inner {
+    min-height: 200px;
+}
+}
+
 @media (max-width: 760px) {
   .home-hero { 
     min-height: auto; 
@@ -76,7 +100,8 @@
     padding-block: 58px 78px; 
   }
 
-  #home-page .page-heading {
+  #home-page .page-heading,
+  #home-page .page-heading h1 {
     text-align: center;
   }
 
@@ -106,7 +131,7 @@
     width: 100%;
     height: auto;
     max-height: 520px;
-    aspect-ratio: 1.15;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center 40%;
     transform: scale(1.25);
@@ -124,12 +149,6 @@
   .intro-band h2 { 
     max-width: 540px; 
     padding-inline: 12px;
-  }
-}
-
-@media (max-width: 420px) {
-  #home-page .hero-image-container img {
-    aspect-ratio: 1;
   }
 }
 
