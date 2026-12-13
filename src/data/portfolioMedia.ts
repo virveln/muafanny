@@ -29,6 +29,11 @@ const mediaDescriptions: Partial<Record<PortfolioCategory, Record<string, string
     "helia-spelning-eden.JPG": "Helia inför spelning på Eden",
     "helia-spelning-eden.mp4": "Helia inför spelning på Eden",
     "pressplatning_andrea_morgonstudion.png": "Pressplåtning av Andrea för Morgonstudion",
+    "Victoria-Dyring-Nobelfesten.JPG": "Victoria Dyring Nobelfesten",
+    "Nobelfesten-Victoria-Dyring.JPG": "Victoria Dyring Nobelfesten",
+    "Nobelfesten-Victoria-Dyring-2.JPG": "Victoria Dyring Nobelfesten",
+    "Pressplåting-Nobel-Katia-Mossaly.JPG": "Pressplåting Nobel Katia Mossaly",
+    "Smink-Hår-Victoria-Dyring-Nobelfesten.JPG": "Smink & Hår Victoria Dyring Nobelfesten"
   },
 };
 
