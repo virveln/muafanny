@@ -193,6 +193,10 @@ body:has(.portfolio-lightbox) {
   max-height: 100%;
 }
 
+.lightbox-media-content.is-video {
+  height: 100%;
+}
+
 .lightbox-media-content.has-caption-overlap::after {
   position: absolute;
   z-index: 1;

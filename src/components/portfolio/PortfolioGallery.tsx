@@ -931,7 +931,7 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
                 }}
               >
                 <div
-                  className={`lightbox-media-content${captionOverlapsMedia ? " has-caption-overlap" : ""}`}
+                  className={`lightbox-media-content${activeMedia.type === "video" ? " is-video" : ""}${captionOverlapsMedia ? " has-caption-overlap" : ""}`}
                   ref={setLightboxMediaContentRef}
                 >
                   {activeMedia.type === "image" ? (
@@ -991,6 +991,8 @@ export function PortfolioGallery({ onLightboxChange }: PortfolioGalleryProps) {
                           }
                         }}
                         src={activeMedia.src}
+                        width={activeMedia.width}
+                        height={activeMedia.height}
                         aria-describedby={
                           activeMedia.description ? "lightbox-caption" : undefined
                         }

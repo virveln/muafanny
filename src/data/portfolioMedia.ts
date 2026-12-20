@@ -32,7 +32,7 @@ const mediaDescriptions: Partial<Record<PortfolioCategory, Record<string, string
     "Victoria-Dyring-Nobelfesten.JPG": "Victoria Dyring Nobelfesten",
     "Nobelfesten-Victoria-Dyring.JPG": "Victoria Dyring Nobelfesten",
     "Nobelfesten-Victoria-Dyring-2.JPG": "Victoria Dyring Nobelfesten",
-    "Pressplåting-Nobel-Katia-Mossaly.JPG": "Pressplåting Nobel Katia Mossaly",
+    "Pressplåting-Nobel-Katia-Mossaly.JPG": "Pressplåting Nobel Katia Elliot",
     "Smink-Hår-Victoria-Dyring-Nobelfesten.JPG": "Smink & Hår Victoria Dyring Nobelfesten"
   },
 };
